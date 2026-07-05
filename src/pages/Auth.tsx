@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dumbbell, Mail, Lock, User, ArrowLeft, Chrome } from "lucide-react";
@@ -26,20 +25,22 @@ export default function Auth() {
   }, [user, navigate]);
 
   const handleGoogleLogin = async () => {
-    const { error } = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/dashboard` },
     });
     if (error) {
-      toast({ title: "Login failed", description: String(error), variant: "destructive" });
+      toast({ title: "Login failed", description: error.message, variant: "destructive" });
     }
   };
 
   const handleAppleLogin = async () => {
-    const { error } = await lovable.auth.signInWithOAuth("apple", {
-      redirect_uri: window.location.origin,
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "apple",
+      options: { redirectTo: `${window.location.origin}/dashboard` },
     });
     if (error) {
-      toast({ title: "Login failed", description: String(error), variant: "destructive" });
+      toast({ title: "Login failed", description: error.message, variant: "destructive" });
     }
   };
 
